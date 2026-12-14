@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="silae_call_log_view_list" model="ir.ui.view">
+        <field name="name">silae.call.log.list</field>
+        <field name="model">silae.call.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="not success">
+                <field name="create_date" string="Date"/>
+                <field name="backend_id"/>
+                <field name="method"/>
+                <field name="endpoint"/>
+                <field name="status_code"/>
+                <field name="duration_ms"/>
+                <field name="success" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_call_log_view_form" model="ir.ui.view">
+        <field name="name">silae.call.log.form</field>
+        <field name="model">silae.call.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="backend_id"/>
+                            <field name="method"/>
+                            <field name="endpoint"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="status_code"/>
+                            <field name="duration_ms"/>
+                            <field name="success"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Errors" invisible="not error_message">
+                            <field name="error_message"/>
+                        </page>
+                        <page string="Request">
+                            <field name="request_payload" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                        <page string="Response">
+                            <field name="response_body" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="silae_call_log_view_search" model="ir.ui.view">
+        <field name="name">silae.call.log.search</field>
+        <field name="model">silae.call.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="endpoint"/>
+                <field name="backend_id"/>
+                <filter name="errors" string="Errors" domain="[('success', '=', False)]"/>
+                <group>
+                    <filter name="group_endpoint" string="Endpoint" context="{'group_by': 'endpoint'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status_code'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="silae_call_log_action" model="ir.actions.act_window">
+        <field name="name">Log journal</field>
+        <field name="res_model">silae.call.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

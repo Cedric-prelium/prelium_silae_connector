@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_silae_root" name="Silae" parent="base.menu_custom" sequence="200"/>
+    <menuitem id="menu_silae_backend" name="Backends" parent="menu_silae_root"
+              action="silae_backend_action" sequence="10"/>
+    <menuitem id="menu_silae_call_log" name="Journal des appels" parent="menu_silae_root"
+              action="silae_call_log_action" sequence="20"/>
+</odoo>

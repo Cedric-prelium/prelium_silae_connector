@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Payslips -->
+    <record id="silae_payslip_view_list" model="ir.ui.view">
+        <field name="name">silae.payslip.list</field>
+        <field name="model">silae.payslip</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="allocated_pct &lt; 100">
+                <field name="period"/>
+                <field name="dossier"/>
+                <field name="employee_number"/>
+                <field name="employee_name"/>
+                <field name="job_title" optional="show"/>
+                <field name="gross" sum="Total"/>
+                <field name="net_paid" sum="Total"/>
+                <field name="employer_contributions" sum="Total" optional="hide"/>
+                <field name="total_cost" sum="Total"/>
+                <field name="allocated_pct" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_payslip_view_form" model="ir.ui.view">
+        <field name="name">silae.payslip.form</field>
+        <field name="model">silae.payslip</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_number"/>
+                            <field name="job_title"/>
+                            <field name="dossier"/>
+                            <field name="period"/>
+                            <field name="backend_id"/>
+                        </group>
+                        <group>
+                            <field name="gross"/>
+                            <field name="net_paid"/>
+                            <field name="employer_contributions"/>
+                            <field name="extra_cost"/>
+                            <field name="total_cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Worksite allocation" name="allocation">
+                            <field name="allocation_ids">
+                                <list>
+                                    <field name="axis"/>
+                                    <field name="worksite"/>
+                                    <field name="percentage" sum="Total"/>
+                                    <field name="net_amount" sum="Total"/>
+                                    <field name="cost_amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Silae response" name="raw" groups="base.group_no_one">
+                            <field name="raw_payload" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="silae_payslip_view_search" model="ir.ui.view">
+        <field name="name">silae.payslip.search</field>
+        <field name="model">silae.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_name"/>
+                <field name="employee_number"/>
+                <field name="dossier"/>
+                <filter name="not_fully_allocated" string="Not fully allocated"
+                        domain="[('allocated_pct', '&lt;', 100)]"/>
+                <group>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period:month'}"/>
+                    <filter name="group_dossier" string="Dossier" context="{'group_by': 'dossier'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="silae_payslip_action" model="ir.actions.act_window">
+        <field name="name">Salaries</field>
+        <field name="res_model">silae.payslip</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Allocations -->
+    <record id="silae_payslip_allocation_view_list" model="ir.ui.view">
+        <field name="name">silae.payslip.allocation.list</field>
+        <field name="model">silae.payslip.allocation</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="period"/>
+                <field name="dossier" optional="hide"/>
+                <field name="worksite"/>
+                <field name="employee_name"/>
+                <field name="percentage"/>
+                <field name="net_amount" sum="Total"/>
+                <field name="cost_amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_payslip_allocation_view_pivot" model="ir.ui.view">
+        <field name="name">silae.payslip.allocation.pivot</field>
+        <field name="model">silae.payslip.allocation</field>
+        <field name="arch" type="xml">
+            <pivot string="Salaries by worksite">
+                <field name="worksite" type="row"/>
+                <field name="employee_name" type="row"/>
+                <field name="period" interval="month" type="col"/>
+                <field name="cost_amount" type="measure"/>
+                <field name="net_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="silae_payslip_allocation_view_graph" model="ir.ui.view">
+        <field name="name">silae.payslip.allocation.graph</field>
+        <field name="model">silae.payslip.allocation</field>
+        <field name="arch" type="xml">
+            <graph string="Employer cost by worksite" type="bar">
+                <field name="worksite"/>
+                <field name="cost_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="silae_payslip_allocation_view_search" model="ir.ui.view">
+        <field name="name">silae.payslip.allocation.search</field>
+        <field name="model">silae.payslip.allocation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="worksite"/>
+                <field name="employee_name"/>
+                <field name="dossier"/>
+                <group>
+                    <filter name="group_worksite" string="Worksite" context="{'group_by': 'worksite'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="silae_payslip_allocation_action" model="ir.actions.act_window">
+        <field name="name">Salaries by worksite</field>
+        <field name="res_model">silae.payslip.allocation</field>
+        <field name="view_mode">pivot,list,graph</field>
+    </record>
+</odoo>

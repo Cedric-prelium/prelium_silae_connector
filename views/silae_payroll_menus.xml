@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_silae_payroll_import" name="Import salaries" parent="menu_silae_root"
+              action="silae_payroll_import_action" sequence="30"/>
+    <menuitem id="menu_silae_payslip" name="Salaries" parent="menu_silae_root"
+              action="silae_payslip_action" sequence="40"/>
+    <menuitem id="menu_silae_payslip_allocation" name="Salaries by worksite" parent="menu_silae_root"
+              action="silae_payslip_allocation_action" sequence="50"/>
+</odoo>

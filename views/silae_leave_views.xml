@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Absence codes -->
+    <record id="silae_leave_code_view_list" model="ir.ui.view">
+        <field name="name">silae.leave.code.list</field>
+        <field name="model">silae.leave.code</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="dossier"/>
+                <field name="leave_type_id"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_leave_code_view_search" model="ir.ui.view">
+        <field name="name">silae.leave.code.search</field>
+        <field name="model">silae.leave.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="dossier"/>
+                <field name="code"/>
+                <field name="leave_type_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_dossier" string="Dossier" context="{'group_by': 'dossier'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="silae_leave_code_action" model="ir.actions.act_window">
+        <field name="name">Silae absence codes</field>
+        <field name="res_model">silae.leave.code</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Map your time off types to Silae absence codes</p>
+            <p>Silae codes are set per dossier by the payroll manager (e.g. CP, RTT, MAL).</p>
+        </field>
+    </record>
+
+    <!-- Time off: Silae status -->
+    <record id="hr_leave_view_form_silae" model="ir.ui.view">
+        <field name="name">hr.leave.form.silae</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Silae" name="silae" groups="hr_holidays.group_hr_holidays_user"
+                       invisible="silae_state == 'none' and silae_origin == 'odoo'">
+                    <group>
+                        <field name="silae_origin"/>
+                        <field name="silae_state" widget="badge"
+                               decoration-success="silae_state == 'synced'"
+                               decoration-warning="silae_state == 'to_sync'"
+                               decoration-danger="silae_state == 'error'"/>
+                        <field name="silae_last_sync"/>
+                    </group>
+                    <group>
+                        <field name="silae_sent_code"/>
+                        <field name="silae_sent_date_from"/>
+                        <field name="silae_sent_date_to"/>
+                    </group>
+                    <field name="silae_error" colspan="2" nolabel="1" class="text-danger"
+                           invisible="not silae_error"/>
+                    <button name="action_silae_push" type="object" string="Sync with Silae"
+                            class="btn-secondary" invisible="silae_origin != 'odoo'"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_tree_silae" model="ir.ui.view">
+        <field name="name">hr.leave.list.silae</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="silae_state" string="Silae" optional="show" widget="badge"
+                       groups="hr_holidays.group_hr_holidays_user"
+                       decoration-success="silae_state == 'synced'"
+                       decoration-warning="silae_state == 'to_sync'"
+                       decoration-danger="silae_state == 'error'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_search_silae" model="ir.ui.view">
+        <field name="name">hr.leave.search.silae</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="silae_error" string="Silae errors" domain="[('silae_state', '=', 'error')]"
+                        groups="hr_holidays.group_hr_holidays_user"/>
+                <filter name="silae_to_sync" string="Silae to sync" domain="[('silae_state', '=', 'to_sync')]"
+                        groups="hr_holidays.group_hr_holidays_user"/>
+                <filter name="silae_from_silae" string="From Silae" domain="[('silae_origin', '=', 'silae')]"
+                        groups="hr_holidays.group_hr_holidays_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employee: Silae employee number -->
+    <record id="hr_employee_view_form_silae" model="ir.ui.view">
+        <field name="name">hr.employee.form.silae</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_settings']" position="inside">
+                <group string="Silae" name="silae">
+                    <field name="silae_employee_number"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Company: backend and dossier -->
+    <record id="res_company_view_form_silae" model="ir.ui.view">
+        <field name="name">res.company.form.silae</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Silae" name="silae" groups="base.group_system">
+                    <group>
+                        <field name="silae_backend_id"/>
+                        <field name="silae_dossier"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sync wizard -->
+    <record id="silae_leave_sync_view_form" model="ir.ui.view">
+        <field name="name">silae.leave.sync.form</field>
+        <field name="model">silae.leave.sync</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group string="Import from Silae">
+                        <field name="company_ids" widget="many2many_tags"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group string="Send to Silae">
+                        <field name="pending_count" string="Time off waiting"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_pull" type="object" string="Import from Silae" class="btn-primary"/>
+                    <button name="action_push" type="object" string="Send to Silae" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="silae_leave_sync_action" model="ir.actions.act_window">
+        <field name="name">Silae synchronisation</field>
+        <field name="res_model">silae.leave.sync</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menus: Time Off > Configuration, and Silae (technical) -->
+    <menuitem id="menu_silae_leave_code_holidays" name="Silae absence codes"
+              parent="hr_holidays.menu_hr_holidays_configuration"
+              action="silae_leave_code_action" sequence="90"/>
+    <menuitem id="menu_silae_leave_sync_holidays" name="Silae synchronisation"
+              parent="hr_holidays.menu_hr_holidays_configuration"
+              action="silae_leave_sync_action" sequence="91"/>
+    <menuitem id="menu_silae_leave_code" name="Absence codes" parent="menu_silae_root"
+              action="silae_leave_code_action" sequence="60"/>
+    <menuitem id="menu_silae_leave_sync" name="Time off synchronisation" parent="menu_silae_root"
+              action="silae_leave_sync_action" sequence="70"/>
+</odoo>

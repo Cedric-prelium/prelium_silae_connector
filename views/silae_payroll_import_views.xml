@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="silae_payroll_import_view_form" model="ir.ui.view">
+        <field name="name">silae.payroll.import.form</field>
+        <field name="model">silae.payroll.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="backend_id"/>
+                    <field name="dossier" placeholder="e.g. BIG01"/>
+                    <field name="period"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="silae_payroll_import_action" model="ir.actions.act_window">
+        <field name="name">Import salaries</field>
+        <field name="res_model">silae.payroll.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

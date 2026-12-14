@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_silae_backend_system,silae.backend system,model_silae_backend,base.group_system,1,1,1,1
+access_silae_call_log_system,silae.call.log system,model_silae_call_log,base.group_system,1,0,0,1
+access_silae_payslip_system,silae.payslip system,model_silae_payslip,base.group_system,1,1,1,1
+access_silae_payslip_allocation_system,silae.payslip.allocation system,model_silae_payslip_allocation,base.group_system,1,1,1,1
+access_silae_payroll_import_system,silae.payroll.import system,model_silae_payroll_import,base.group_system,1,1,1,1
+access_silae_leave_code_manager,silae.leave.code manager,model_silae_leave_code,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_silae_leave_code_system,silae.leave.code system,model_silae_leave_code,base.group_system,1,1,1,1
+access_silae_leave_sync_manager,silae.leave.sync manager,model_silae_leave_sync,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_silae_leave_sync_system,silae.leave.sync system,model_silae_leave_sync,base.group_system,1,1,1,1
+access_silae_payslip_line_system,silae.payslip.line system,model_silae_payslip_line,base.group_system,1,1,1,1
+access_silae_payslip_counter_system,silae.payslip.counter system,model_silae_payslip_counter,base.group_system,1,1,1,1
+access_silae_variable_system,silae.variable system,model_silae_variable,base.group_system,1,1,1,1

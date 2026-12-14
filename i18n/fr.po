@@ -1,0 +1,414 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* silae_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260324\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 14:02+0000\n"
+"PO-Revision-Date: 2026-11-26 14:02+0000\n"
+"Last-Translator: Cédric LEROY \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "%s accessible file(s)."
+msgstr "%s dossier(s) accessible(s)"
+
+#. module: silae_connector
+#: model:ir.model.fields,help:silae_connector.field_silae_backend__subscription_key
+msgid ""
+"API access configuration key, sent in the Ocp-Apim-Subscription-Key header."
+msgstr "Clé de configuration d'accès API, envoyé dans le header Ocp-Apim-Subscription-Key."
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_needaction
+msgid "Action Needed"
+msgstr "Action nécessaire"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "Archivé"
+msgstr "Archivé"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__backend_id
+msgid "Backend"
+msgstr "Backend"
+
+#. module: silae_connector
+#: model:ir.model,name:silae_connector.model_silae_backend
+msgid "Backend Silae Paie"
+msgstr "Backend de Paie Silae"
+
+#. module: silae_connector
+#: model:ir.ui.menu,name:silae_connector.menu_silae_backend
+msgid "Backends"
+msgstr "Backends"
+
+#. module: silae_connector
+#: model:ir.actions.act_window,name:silae_connector.silae_backend_action
+msgid "Backends Silae"
+msgstr "Backends Silae"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__call_log_ids
+msgid "Call Log"
+msgstr "Journal d'appel"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__call_log_count
+msgid "Call Log Count"
+msgstr "Journal du nombre d'appel"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "Calls"
+msgstr "Appels"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__client_id
+msgid "Client ID"
+msgstr "Client ID"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__client_secret
+msgid "Client Secret"
+msgstr "Secret Client"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "Connection Failure"
+msgstr "Connexion échouée"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "Connexion successful"
+msgstr "Connexion réussie"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__create_uid
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__create_date
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_form
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_list
+msgid "Date"
+msgstr "Date"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__display_name
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__duration_ms
+msgid "Duration (ms)"
+msgstr "Durée (ms)"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__endpoint
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_search
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__environment
+msgid "Environment"
+msgstr "Environnement"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "Environnement"
+msgstr "Environnement"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__error_message
+msgid "Error"
+msgstr "Erreur"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_form
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_search
+msgid "Errors"
+msgstr "Erreurs"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_follower_ids
+msgid "Followers"
+msgstr "Followers"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Followers (Partnaires)"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__status_code
+msgid "HTTP status"
+msgstr "Statut HTTP"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "HTTPS mandatory in production."
+msgstr "HTTPS est obligatoire en production."
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__id
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__id
+msgid "ID"
+msgstr "ID"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "Identifiants"
+msgstr "Identifiants"
+
+#. module: silae_connector
+#: model:ir.model.fields,help:silae_connector.field_silae_backend__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages nécessitent votre attention"
+
+#. module: silae_connector
+#: model:ir.model.fields,help:silae_connector.field_silae_backend__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages sont en erreur de livraison."
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_is_follower
+msgid "Is Follower"
+msgstr "Est un follower"
+
+#. module: silae_connector
+#: model:ir.ui.menu,name:silae_connector.menu_silae_call_log
+msgid "Journal des appels"
+msgstr "Journal des appels"
+
+#. module: silae_connector
+#: model:ir.model,name:silae_connector.model_silae_call_log
+msgid "Journal des appels Silae"
+msgstr "Journal des appels Silae"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__last_test_date
+msgid "Last Test Date"
+msgstr "Date du dernier test"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__last_test_message
+msgid "Last Test Message"
+msgstr "Date du dernier message"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__last_test_ok
+msgid "Last Test Ok"
+msgstr "Dernier test OK"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__write_uid
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__write_date
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "Last test"
+msgstr "Dernier test"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__log_payloads
+msgid "Log content"
+msgstr "Contenu du journal"
+
+#. module: silae_connector
+#: model:ir.actions.act_window,name:silae_connector.silae_call_log_action
+msgid "Log journal"
+msgstr "Journal d'appel"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_has_error
+msgid "Message Delivery error"
+msgstr "Message de l'erreur de livraison."
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__method
+msgid "Method"
+msgstr "Méthode"
+
+#. module: silae_connector
+#: model:ir.model.fields.selection,name:silae_connector.selection__silae_backend__environment__mock
+msgid "Mock local"
+msgstr "Mock local"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: silae_connector
+#: model:ir.model.fields,help:silae_connector.field_silae_backend__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: silae_connector
+#: model:ir.model.fields,help:silae_connector.field_silae_backend__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de message avec une erreur de livraison"
+
+#. module: silae_connector
+#: model:ir.model.fields.selection,name:silae_connector.selection__silae_backend__environment__prod
+msgid "Production"
+msgstr "Production"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__request_payload
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_form
+msgid "Request"
+msgstr "Requête"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__response_body
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_form
+msgid "Response"
+msgstr "Réponse"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__scope
+msgid "Scope"
+msgstr "Scope"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: silae_connector
+#: model:ir.ui.menu,name:silae_connector.menu_silae_root
+msgid "Silae"
+msgstr "Silae"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_call_log_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: silae_connector
+#: model:ir.model.fields,help:silae_connector.field_silae_backend__log_payloads
+msgid ""
+"Stores requests and responses (masked) in the log. Disable if necessary in a"
+" production environment."
+msgstr ""
+"Stocke les requêtes et réponses (masquées) dans le journal. À désactiver si "
+"nécessaire en environnement de production."
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__subscription_key
+msgid "Subscription Key (APIM)"
+msgstr "Clé d'abonnement (APIM)"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_call_log__success
+msgid "Success"
+msgstr "Succès"
+
+#. module: silae_connector
+#: model:ir.model.fields.selection,name:silae_connector.selection__silae_backend__environment__test
+msgid "Test Silae"
+msgstr "Test Silae"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "Test connection"
+msgstr "Test de la connexion"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__timeout
+msgid "Timeout (s)"
+msgstr "Timeout (s)"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__api_url
+msgid "URL API"
+msgstr "URL de l'API"
+
+#. module: silae_connector
+#: model:ir.model.fields,field_description:silae_connector.field_silae_backend__token_url
+msgid "URL token"
+msgstr "Token de l'URL"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "URLs must begin with http:// ou https://"
+msgstr "Les URLS doivent commencer par http:// ou https://"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "backend_id"
+msgstr "backend_id"
+
+#. module: silae_connector
+#: model_terms:ir.ui.view,arch_db:silae_connector.silae_backend_view_form
+msgid "ex. PROJECT - Production"
+msgstr "ex : PROJECT - Production"
+
+#. module: silae_connector
+#. odoo-python
+#: code:addons/silae_connector/models/silae_backend.py:0
+msgid "log journal"
+msgstr "Journal d'appel"

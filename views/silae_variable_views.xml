@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Payslip form: lines and counters (inherited, so the existing view stays untouched) -->
+    <record id="silae_payslip_view_form_detail" model="ir.ui.view">
+        <field name="name">silae.payslip.form.detail</field>
+        <field name="model">silae.payslip</field>
+        <field name="inherit_id" ref="silae_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='allocation']" position="after">
+                <page string="Payslip lines" name="lines">
+                    <field name="line_ids">
+                        <list>
+                            <field name="code"/>
+                            <field name="label"/>
+                            <field name="base_employee" optional="show"/>
+                            <field name="rate_employee" optional="show"/>
+                            <field name="amount_employee"/>
+                            <field name="base_employer" optional="hide"/>
+                            <field name="rate_employer" optional="hide"/>
+                            <field name="amount_employer" optional="show"/>
+                            <field name="ducs_code" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Counters" name="counters" invisible="not counter_ids">
+                    <field name="counter_ids">
+                        <list>
+                            <field name="code"/>
+                            <field name="value"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Import wizard: counters + catalogue button -->
+    <record id="silae_payroll_import_view_form_detail" model="ir.ui.view">
+        <field name="name">silae.payroll.import.form.detail</field>
+        <field name="model">silae.payroll.import</field>
+        <field name="inherit_id" ref="silae_payroll_import_view_form"/>
+        <field name="arch" type="xml">
+            <field name="period" position="after">
+                <field name="counter_codes" placeholder="e.g. CP_N1_SOLDE, RTT_SOLDE"/>
+            </field>
+            <button name="action_import" position="after">
+                <button name="action_import_catalogue" type="object" string="Import variable catalogue"
+                        class="btn-secondary"/>
+            </button>
+        </field>
+    </record>
+
+    <!-- All payslip lines -->
+    <record id="silae_payslip_line_view_list" model="ir.ui.view">
+        <field name="name">silae.payslip.line.list</field>
+        <field name="model">silae.payslip.line</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="period"/>
+                <field name="dossier" optional="hide"/>
+                <field name="employee_name"/>
+                <field name="code"/>
+                <field name="label"/>
+                <field name="base_employee" optional="show"/>
+                <field name="rate_employee" optional="show"/>
+                <field name="amount_employee" sum="Total"/>
+                <field name="amount_employer" sum="Total" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_payslip_line_view_pivot" model="ir.ui.view">
+        <field name="name">silae.payslip.line.pivot</field>
+        <field name="model">silae.payslip.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Payslip lines">
+                <field name="label" type="row"/>
+                <field name="period" interval="month" type="col"/>
+                <field name="amount_employee" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="silae_payslip_line_view_search" model="ir.ui.view">
+        <field name="name">silae.payslip.line.search</field>
+        <field name="model">silae.payslip.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="label"/>
+                <field name="employee_name"/>
+                <field name="dossier"/>
+                <group>
+                    <filter name="group_code" string="Code" context="{'group_by': 'code'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_name'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="silae_payslip_line_action" model="ir.actions.act_window">
+        <field name="name">Payslip lines</field>
+        <field name="res_model">silae.payslip.line</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+
+    <!-- Counters -->
+    <record id="silae_payslip_counter_view_list" model="ir.ui.view">
+        <field name="name">silae.payslip.counter.list</field>
+        <field name="model">silae.payslip.counter</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="period"/>
+                <field name="employee_name"/>
+                <field name="code"/>
+                <field name="value"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_payslip_counter_action" model="ir.actions.act_window">
+        <field name="name">Counters</field>
+        <field name="res_model">silae.payslip.counter</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Variable catalogue -->
+    <record id="silae_variable_view_list" model="ir.ui.view">
+        <field name="name">silae.variable.list</field>
+        <field name="model">silae.variable</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="hidden">
+                <field name="dossier"/>
+                <field name="family"/>
+                <field name="name"/>
+                <field name="label"/>
+                <field name="short_label" optional="hide"/>
+                <field name="variable_type" optional="show"/>
+                <field name="value_format" optional="show"/>
+                <field name="options" optional="hide"/>
+                <field name="hidden" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="silae_variable_view_search" model="ir.ui.view">
+        <field name="name">silae.variable.search</field>
+        <field name="model">silae.variable</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="label"/>
+                <field name="dossier"/>
+                <filter name="visible" string="Visible" domain="[('hidden', '=', False)]"/>
+                <group>
+                    <filter name="group_family" string="Family" context="{'group_by': 'family'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="silae_variable_action" model="ir.actions.act_window">
+        <field name="name">Payroll variables</field>
+        <field name="res_model">silae.variable</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_silae_payslip_line" name="Payslip lines" parent="menu_silae_root"
+              action="silae_payslip_line_action" sequence="52"/>
+    <menuitem id="menu_silae_payslip_counter" name="Counters" parent="menu_silae_root"
+              action="silae_payslip_counter_action" sequence="54"/>
+    <menuitem id="menu_silae_variable" name="Payroll variables" parent="menu_silae_root"
+              action="silae_variable_action" sequence="56"/>
+</odoo>
